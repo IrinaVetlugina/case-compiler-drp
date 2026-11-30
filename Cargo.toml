@@ -1,0 +1,21 @@
+[package]
+name = "case-compiler-wasm"
+version = "12.0.0"
+edition = "2021"
+authors = ["Irina Vetlugina <polutshe@mail.ru>"]
+description = "Zero-dependency Rust/WASM Edge L7 Semantic Compiler based on The Dated Record Method (n'RIS No. 852-137-831)"
+license = "LicenseRef-Dual-CC-BY-NC-4.0-and-Commercial"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
