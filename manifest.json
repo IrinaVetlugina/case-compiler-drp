@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "CaseCompiler L7 Semantic Guard (RU + EN)",
+  "version": "12.0.0",
+  "description": "Deterministic L7 Semantic Firewall & Dated Record Method auditor for AI chats and cloud documents (Rust/WASM + JS fallback).",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://giga.chat/*",
+        "https://alice.yandex.ru/*",
+        "https://docs.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "pkg/case_compiler_wasm.js",
+        "pkg/case_compiler_wasm_bg.wasm"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
